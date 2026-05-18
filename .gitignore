@@ -13,3 +13,4 @@ npm-debug.log*
 
 # OS system files
 .DS_Store
+venv/
