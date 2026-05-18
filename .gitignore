@@ -1,0 +1,15 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+
+# Environment secrets and local configurations
+.env
+.env.local
+
+# OS system files
+.DS_Store
