@@ -1,0 +1,12 @@
+torch
+transformers
+sentencepiece
+librosa
+fastapi
+uvicorn
+python-multipart
+soundfile
+numpy
+protobuf
+tiktoken
+pydub

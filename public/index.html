@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bengali AI Voice Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bengali <span>AI Agent</span></h1>
+            <p>Meta SeamlessM4T v2 Live Voice System</p>
+        </header>
+
+        <main class="dashboard-grid">
+            <div class="left-panel">
+                <div class="agent-card glass">
+                    <!-- Dropdown for Voice Agent Models -->
+                    <div class="control-group model-selector-group">
+                        <label for="agent-model" class="field-label">AI Voice Model:</label>
+                        <select id="agent-model" class="premium-select">
+                            <option value="ringg" selected>⚡ Ringg AI (Flash Engine - 350ms)</option>
+                            <option value="autocalls">📞 Autocalls.ai (Dualplex Sales - 450ms)</option>
+                            <option value="anvevoice">🌐 AnveVoice (Agentic Actions - 600ms)</option>
+                            <option value="powerin">💼 Powerin AI (Business & CRM - 900ms)</option>
+                            <option value="edesy">🎓 EdesyAI (Academic Tutor - 1000ms)</option>
+                            <option value="seamless">🔮 Meta SeamlessM4T v2 (Local PyTorch)</option>
+                        </select>
+                    </div>
+
+                    <div class="orb-container">
+                        <div id="ai-orb" class="orb idle"></div>
+                        <div class="orb-ring"></div>
+                        <div class="orb-ring-outer"></div>
+                    </div>
+
+                    <div class="status-box">
+                        <p id="agent-status">Agent Offline</p>
+                        <p id="sub-status">Choose a model and click Activate to begin</p>
+                    </div>
+
+                    <div class="agent-actions">
+                        <button id="agent-toggle-btn" class="btn primary">Activate Agent</button>
+                        
+                        <div class="settings-row">
+                            <div class="setting-item">
+                                <label for="src-lang">I speak:</label>
+                                <select id="src-lang">
+                                    <option value="ben" selected>Bengali (বাংলা)</option>
+                                    <option value="eng">English</option>
+                                    <option value="hin">Hindi (हिन्दी)</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-item">
+                                <label for="execution-engine">Execution:</label>
+                                <select id="execution-engine">
+                                    <option value="browser" selected>🌐 Browser Web Speech</option>
+                                    <option value="server">🖥️ Local Server Engine</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <!-- Dynamic Model Profile Card -->
+                <div class="profile-card glass">
+                    <h3 class="panel-title">Model Diagnostics</h3>
+                    <div id="profile-details">
+                        <div class="profile-item">
+                            <span class="profile-label">Engine Brand:</span>
+                            <span id="profile-name" class="profile-val">Ringg AI</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Latency Profile:</span>
+                            <span id="profile-latency" class="profile-val latency-badge ultra-low">~350ms (Ultra-Low)</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Target Use-Case:</span>
+                            <span id="profile-usecase" class="profile-val">Ultra-low latency conversational pipelines</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Brand Signature:</span>
+                            <span id="profile-feature" class="profile-val">Flash Engine with single-pass direct audio processing</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Premium Voice Adjustments -->
+                <div class="adjustments-card glass">
+                    <h3 class="panel-title">Voice Calibration</h3>
+                    <div class="sliders-container">
+                        <div class="slider-control">
+                            <label for="voice-rate">Speech Speed: <span id="rate-val">1.0x</span></label>
+                            <input type="range" id="voice-rate" min="0.5" max="2.0" step="0.1" value="1.0">
+                        </div>
+                        <div class="slider-control">
+                            <label for="voice-pitch">Pitch Scale: <span id="pitch-val">1.0</span></label>
+                            <input type="range" id="voice-pitch" min="0.5" max="2.0" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label for="system-voice">TTS System Voice Selection:</label>
+                        <select id="system-voice" class="premium-select">
+                            <option value="default">Default Browser Voice</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Chat Transcript -->
+                <div class="transcript-card glass">
+                    <h3 class="panel-title">Interactive Voice Console</h3>
+                    <div id="chat-transcript" class="transcript-container">
+                        <div class="empty-transcript-message">Speak into your microphone. Transcripts will render in real-time.</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="visualizer-container glass">
+            <canvas id="visualizer"></canvas>
+        </div>
+
+        <footer>
+            <p>Speech-to-Speech Translation powered by Meta AI</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
